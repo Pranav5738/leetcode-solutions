@@ -4,8 +4,12 @@
 
 class Solution:
     def moveZeroes(self, nums: list[int]) -> None:
-        k = 0
-        for i in range(len(nums)):
-            if nums[i] != 0:
-                nums[k], nums[i] = nums[i], nums[k]
-                k += 1
+        # Compact nonzero values in order, then clear the remaining slots.
+        write = 0
+        for value in nums:
+            if value != 0:
+                nums[write] = value
+                write += 1
+
+        for index in range(write, len(nums)):
+            nums[index] = 0

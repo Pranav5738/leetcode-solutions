@@ -4,5 +4,8 @@
 
 class Solution:
     def missingNumber(self, nums: list[int]) -> int:
-        n = len(nums)
-        return n * (n + 1) // 2 - sum(nums)
+        # Pair each index with a value. Equal numbers cancel under XOR.
+        missing = len(nums)
+        for index, value in enumerate(nums):
+            missing ^= index ^ value
+        return missing

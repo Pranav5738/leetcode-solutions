@@ -1,11 +1,11 @@
 class Solution:
-    def twoSum(self, nums: List[int], target: int) -> List[int]:
-        hashmap = {}
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        # Check earlier indices before storing this one to avoid reusing it.
+        seen = {}
+        for index, value in enumerate(nums):
+            complement = target - value
+            if complement in seen:
+                return [seen[complement], index]
+            seen[value] = index
 
-        for i, num in enumerate(nums):
-            complement = target - num
-
-            if complement in hashmap:
-                return [hashmap[complement], i]
-
-            hashmap[num] = i
+        return []

@@ -4,6 +4,8 @@
 
 class Solution:
     def runningSum(self, nums: list[int]) -> list[int]:
-        for i in range(1, len(nums)):
-            nums[i] += nums[i - 1]
+        total = 0
+        for index, value in enumerate(nums):
+            total += value
+            nums[index] = total
         return nums
